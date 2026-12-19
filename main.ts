@@ -11,13 +11,15 @@ if (!Array.isArray(data.posts) || data.posts.length < 1 || data.posts.length > 4
   throw new Error("posts must list 1 to 4 urls");
 }
 const seen = new Set<string>();
+const ids: string[] = [];
 for (const url of data.posts) {
-  if (!/^https:\/\/x\.com\/eigszm\/status\/\d+$/.test(url)) {
-    throw new Error(`unexpected post url: ${url}`);
-  }
-  if (seen.has(url)) throw new Error("duplicate post urls");
-  seen.add(url);
+  const match = /^https:\/\/x\.com\/eigszm\/status\/(\d+)$/.exec(url);
+  if (!match) throw new Error(`unexpected post url: ${url}`);
+  if (seen.has(match[1])) throw new Error("duplicate post ids");
+  seen.add(match[1]);
+  ids.push(match[1]);
 }
+if (ids.length !== 4) throw new Error("this round entered four posts");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "POSTS.json"), JSON.stringify({ posts: data.posts }) + "\n");
 console.log(`wrote ${data.posts.length} posts`);
