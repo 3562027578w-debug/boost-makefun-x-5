@@ -1,5 +1,5 @@
 // Boost X round 2026-12-18: validate POSTS.json and copy it to output.
-// Fifth round, play code makefun-oak-river-lantern, four quote posts.
+// Fifth round, play code makefun-mesa-isthmus-volcano, four quote posts.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
